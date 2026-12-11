@@ -12,7 +12,7 @@ Implementação da redução polinomial de **3-SAT** para **Independent Set** e 
 |---|---|
 | Lucas Gonçalves Rocha | 202265187C |
 | Felipe Sachetto Henriques | 202265026AB |
-| | |
+| Felipe Iglesias Cordeiro Leite | 202465031B |
 
 ## A redução
 

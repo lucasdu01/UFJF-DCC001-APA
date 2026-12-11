@@ -1,15 +1,15 @@
 """Gerador de fórmulas 3-CNF aleatórias no formato DIMACS.
 
-Respeita a convenção do enunciado: cada cláusula tem exatamente três literais
+Cada cláusula tem exatamente três literais
 sobre variáveis DISTINTAS.
 
-Dica para obter casos insatisfatíveis: em 3-SAT aleatório a transição de fase
-fica em m/n ≈ 4,26. Abaixo disso a maioria das fórmulas é satisfatível; bem acima
-(ex.: m/n ≥ 6) a maioria é insatisfatível. A classificação real é feita pelo
-SAT solver no harness — o gerador não garante nada.
+OBS: em 3-SAT aleatório a transição de fase fica em m/n ≈ 4,26.
+Abaixo disso a maioria das fórmulas é satisfatível.
+Bem acima (ex.: m/n ≥ 6) a maioria é insatisfatível. 
+A classificação real é feita pelo SAT solver no harness — o gerador não garante nada.
 
 Uso:
-    python gerador.py                      # 10 fórmulas padrão em instancias/geradas/
+    python gerador.py                      # 14 fórmulas padrão em instancias/geradas/
     python gerador.py -n 5 -m 30 -q 3 -s 7 # 3 fórmulas com n=5, m=30, semente 7
 """
 
@@ -48,6 +48,8 @@ def salvar_dimacs(caminho: Path, n: int, clausulas: list[Clausula], comentario: 
 CONJUNTO_PADRAO: list[tuple[int, int]] = [
     (3, 4), (4, 6), (5, 10), (5, 21), (6, 12),
     (6, 36), (7, 20), (4, 30), (8, 24), (5, 40),
+    # Instâncias maiores, perto da transição de fase (m/n ≈ 4,26): as mais difíceis para o solver de IS.
+    (10, 42), (10, 60), (12, 52), (12, 80),
 ]
 
 
