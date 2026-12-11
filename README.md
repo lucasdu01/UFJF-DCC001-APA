@@ -10,8 +10,8 @@ Implementação da redução polinomial de **3-SAT** para **Independent Set** e 
 
 | Nome | Matrícula |
 |---|---|
-| Lucas Gonçalves Rocha | 202265187C|
-| Felipe Sachetto Henriques | 202265026AB|
+| Lucas Gonçalves Rocha | 202265187C |
+| Felipe Sachetto Henriques | 202265026AB |
 | | |
 
 ## A redução
