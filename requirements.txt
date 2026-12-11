@@ -1,0 +1,4 @@
+# Usadas APENAS nos oráculos de teste (Seção 4.2 do enunciado).
+# A redução, ida e volta não dependem de bibliotecas externas.
+python-sat>=1.8
+networkx>=3.0
