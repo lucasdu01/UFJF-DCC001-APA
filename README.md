@@ -10,8 +10,8 @@ Implementação da redução polinomial de **3-SAT** para **Independent Set** e 
 
 | Nome | Matrícula |
 |---|---|
-| Lucas Rocha | |
-| | |
+| Lucas Gonçalves Rocha | 202265187C|
+| Felipe Sachetto Henriques | 202265026AB|
 | | |
 
 ## A redução
@@ -28,7 +28,7 @@ Formato da instância (Anexo A): `(nv, arestas, k)`. Solução: lista de vértic
 ```
 .
 ├── instancias/        # fórmulas 3-CNF no formato DIMACS (.cnf)
-├── tp1.py.py          # carregarInstancia, reduzir, verificar (ida/volta: em andamento)
+├── reducao.py           # carregarInstancia, reduzir, verificar (ida/volta: em andamento)
 ├── requirements.txt   # dependências dos oráculos de teste
 └── README.md
 ```
@@ -42,7 +42,7 @@ python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-python tp1.py.py                 # executar a partir da raiz do repositório
+python reducao.py                # executar a partir da raiz do repositório
 ```
 
 ## Status

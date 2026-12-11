@@ -1,3 +1,8 @@
+import sys
+
+
+def _logger(debug):                                          # DEVOLVE print SE debug=True, SENÃO UMA FUNÇÃO QUE NÃO FAZ NADA
+    return print if debug else (lambda *args, **kwargs: None)
 ########################################################################################################################################
 ########################################################################################################################################
 # CARREGAR INSTÂNCIA: LÊ UMA FÓRMULA 3-SAT DE UM ARQUIVO .CNF (FORMATO DIMACS)
@@ -26,15 +31,9 @@ def formatarFormula(clausulas):                                         # RECEBE
     return " ∧ ".join(textos)                                           # JUNTA AS CLÁUSULAS COM E
 ########################################################################################################################################
 ########################################################################################################################################
-# TESTE: CARREGA A INSTÂNCIA E MOSTRA NO TERMINAL
-n, clausulas = carregarInstancia("instancias/teste01.cnf")      # LÊ O ARQUIVO DE TESTE
-print("Variáveis (n):", n)                                      # MOSTRA A QUANTIDADE DE VARIÁVEIS
-print("Cláusulas (m):", len(clausulas))                         # MOSTRA A QUANTIDADE DE CLÁUSULAS
-print("\nφ =", formatarFormula(clausulas))                      # MOSTRA A FÓRMULA
-########################################################################################################################################
-########################################################################################################################################
 # REDUZIR: TRANSFORMA A FÓRMULA 3-SAT EM UMA INSTÂNCIA DE INDEPENDENT SET (nv, arestas, k)
-def reduzir(instancia):                                     # RECEBE A INSTÂNCIA (n, clausulas)
+def reduzir(instancia, debug=False):                        # RECEBE A INSTÂNCIA (n, clausulas); debug=True MOSTRA AS CONFERÊNCIAS
+    print = _logger(debug)                                  # SEM debug, OS print ABAIXO NÃO MOSTRAM NADA
     n, clausulas = instancia                                # SEPARA O N E A LISTA DE CLÁUSULAS
 
     # ETAPA 1: CADA LITERAL DE CADA CLÁUSULA VIRA UM VÉRTICE
@@ -89,7 +88,8 @@ def reduzir(instancia):                                     # RECEBE A INSTÂNCI
 ########################################################################################################################################
 ########################################################################################################################################
 # VERIFICAR: CONFERE SE A SOLUÇÃO É UM CONJUNTO INDEPENDENTE VÁLIDO DA INSTÂNCIA
-def verificar(instancia, solucao):                          # RECEBE (nv, arestas, k) E UMA LISTA DE VÉRTICES
+def verificar(instancia, solucao, debug=False):             # RECEBE (nv, arestas, k) E UMA LISTA DE VÉRTICES; debug=True MOSTRA OS PASSOS
+    print = _logger(debug)                                  # SEM debug, OS print ABAIXO NÃO MOSTRAM NADA
     nv, arestas, k = instancia                              # SEPARA O GRAFO E O k
     escolhidos = set(solucao)                               # VÉRTICES ESCOLHIDOS, SEM REPETIDOS
     print(f"\nVerificando a solução {solucao}:")            # TÍTULO DA VERIFICAÇÃO
@@ -119,8 +119,18 @@ def verificar(instancia, solucao):                          # RECEBE (nv, aresta
         
 ########################################################################################################################################
 ########################################################################################################################################
-nv, arestas, k = reduzir((n, clausulas))                            # RODA O REDUZIR E GUARDA O RESULTADO
-print("\nInstância gerada (nv, arestas, k):", (nv, arestas, k))     # MOSTRA A INSTÂNCIA NO FORMATO DO ANEXO A
-print("verificar [0, 1]:", verificar((nv, arestas, k), [0, 1]))     # ARESTA DO TRIÂNGULO -> ESPERADO False
-print("verificar [0, 3]:", verificar((nv, arestas, k), [0, 3]))     # x1 E ¬x1 (CONFLITO) -> ESPERADO False
-print("verificar [0, 5]:", verificar((nv, arestas, k), [0, 5]))     # x1 E x3 (DA IDA) -> ESPERADO True
+# DEMONSTRAÇÃO: SÓ RODA COM "python reducao.py [arquivo.cnf]", NÃO RODA QUANDO OUTRO ARQUIVO FAZ "import reducao"
+if __name__ == "__main__":
+    arquivo = sys.argv[1] if len(sys.argv) > 1 else "instancias/teste01.cnf"  # ARQUIVO PELA LINHA DE COMANDO (PADRÃO: teste01)
+    n, clausulas = carregarInstancia(arquivo)                       # LÊ O ARQUIVO
+    print("Variáveis (n):", n)                                      # MOSTRA A QUANTIDADE DE VARIÁVEIS
+    print("Cláusulas (m):", len(clausulas))                         # MOSTRA A QUANTIDADE DE CLÁUSULAS
+    print("\nφ =", formatarFormula(clausulas))                      # MOSTRA A FÓRMULA
+
+    nv, arestas, k = reduzir((n, clausulas), debug=True)            # RODA O REDUZIR MOSTRANDO AS CONFERÊNCIAS
+    print("\nInstância gerada (nv, arestas, k):", (nv, arestas, k)) # MOSTRA A INSTÂNCIA NO FORMATO DO ANEXO A
+
+    if arquivo.endswith("teste01.cnf"):                             # OS CASOS ABAIXO SÓ FAZEM SENTIDO PARA O teste01
+        print("verificar [0, 1]:", verificar((nv, arestas, k), [0, 1], debug=True))  # ARESTA DO TRIÂNGULO -> ESPERADO False
+        print("verificar [0, 3]:", verificar((nv, arestas, k), [0, 3], debug=True))  # x1 E ¬x1 (CONFLITO) -> ESPERADO False
+        print("verificar [0, 5]:", verificar((nv, arestas, k), [0, 5], debug=True))  # x1 E x3 (DA IDA) -> ESPERADO True
