@@ -185,6 +185,20 @@ A redução é polinomial, mas resolver Independent Set de forma exata não é. 
 
 ---
 
+## Uso de Inteligência Artificial
+
+Conforme a orientação do professor, a IA **não** foi usada para escrever o código da redução nem das traduções de solução.
+
+**Apoio ao raciocínio e validação:**
+- Explicação dos conceitos da redução 3-SAT ≤ₚ Independent Set (literais, cláusulas, triângulos, arestas de conflito) e da lógica da `ida` e da `volta`, com exemplos no papel.
+- Explicação de recursos da linguagem Python (laços com `enumerate`, dicionários, divisão inteira e resto).
+- Revisão do código escrito pelo grupo, apontando erros para o próprio grupo corrigir.
+- Apoio na implementação deste README.
+
+As funções `carregarInstancia`, `reduzir`, `verificar`, `ida` e `volta`, em `reducao.py`, foram escritas pelo grupo.
+
+---
+
 ## Referências
 
 - T. H. Cormen, C. E. Leiserson, R. L. Rivest, C. Stein. *Introduction to Algorithms*, cap. 34 (NP-completude).
