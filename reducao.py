@@ -121,17 +121,31 @@ def verificar(instancia, solucao, debug=False):             # RECEBE (nv, aresta
 # IDA: DADO UMA INSTÂNCIA DE 3-SAT E UMA ATRIBUIÇÃO, DEVOLVE OS VÉRTICES ESCOLHIDOS PELA REDUÇÃO
 def ida(n, clausulas, instancia, atribuicao, debug=False):  # RECEBE (n, clausulas), (nv, arestas, k), UMA LISTA DE VALORES PARA CADA VARIÁVEL; debug=True MOSTRA OS PASSOS
     print = _logger(debug)                                  # SEM debug, OS print ABAIXO NÃO MOSTRAM NADA
-    escolhidos = []
-    for i, clausula in enumerate(clausulas):
-        for j, literal in enumerate(clausula):
-            var = abs(literal)
-            valor = atribuicao[var]
-            if (literal > 0 and valor == 1) or (literal < 0 and valor == 0):
-                # Literal é verdadeiro, escolhe o vértice correspondente
-                v = i * 3 + j
-                escolhidos.append(v)
-                break   
-    return escolhidos
+    escolhidos = []                                         # LISTA DE VÉRTICES ESCOLHIDOS PELA REDUÇÃO
+    for i, clausula in enumerate(clausulas):                # PERCORRE CADA CLÁUSULA JUNTO COM SEU ÍNDICE (0, 1, 2, ...)
+        for j, literal in enumerate(clausula):              # PERCORRE CADA LITERAL JUNTO COM SEU ÍNDICE (0, 1, 2)
+            var = abs(literal)                              # PEGA O NÚMERO DA VARIÁVEL (1, 2, 3, ...) DO LITERAL
+            valor = atribuicao[var]                         # PEGA O VALOR ATRIBUÍDO A ESSA VARIÁVEL (True OU False)
+            if (literal > 0 and valor == 1) or (literal < 0 and valor == 0): # O LITERAL É SATISFEITO PELA ATRIBUIÇÃO?
+                v = i * 3 + j                               # CALCULA O VÉRTICE CORRESPONDENTE AO LITERAL (0, 1, 2, 3, ...)
+                escolhidos.append(v)                        # ADICIONA O VÉRTICE À LISTA DE ESCOLHIDOS
+                break                                       # PULA PARA A PRÓXIMA CLÁUSULA (NÃO PRECISA VER OS OUTROS LITERAIS)
+    return escolhidos                                       # DEVOLVE A LISTA DE VÉRTICES ESCOLHIDOS PELA REDUÇÃO
+########################################################################################################################################
+########################################################################################################################################
+def volta(n, clausulas, instancia, solucao, debug=False):   # RECEBE (n, clausulas), (nv, arestas, k), UMA LISTA DE VÉRTICES; debug=True MOSTRA OS PASSOS
+    print = _logger(debug)                                  # SEM debug, OS print ABAIXO NÃO MOSTRAM NADA
+    atribuicao = {}                                         # DICIONÁRIO QUE GUARDA O VALOR DE CADA VARIÁVEL (1, 2, 3, ...) COMO TRUE OU FALSE
+    for v in range(1, n+1):                                 # PERCORRE CADA VARIÁVEL (1, 2, 3, ..., n)
+        atribuicao[v] = False                               # INICIALIZA TODOS VARIAVEIS COMO FALSO
+    for v in solucao:                                       # PERCORRE CADA VÉRTICE ESCOLHIDO
+        clausula = v // 3                                   # CALCULA A CLÁUSULA CORRESPONDENTE AO VÉRTICE (0, 1, 2, ...)
+        posicao = v % 3                                     # CALCULA O ÍNDICE DO LITERAL NA CLÁUSULA (0, 1, 2)
+        literal = clausulas[clausula][posicao]              # PEGA O LITERAL CORRESPONDENTE AO VÉRTICE
+        var = abs(literal)                                  # PEGA O NÚMERO DA VARIÁVEL (1, 2, 3, ...) DO LITERAL
+        valor = literal > 0                                 # ATRIBUIÇÃO: SE LITERAL POSITIVO -> True, SE NEGATIVO -> False
+        atribuicao[var] = valor                             # GUARDA O VALOR ATRIBUÍDO À VARIÁVEL
+    return atribuicao                                       # DEVOLVE A ATRIBUIÇÃO DE VALORES PARA CADA VARIÁVEL (True OU False)
 ########################################################################################################################################
 ########################################################################################################################################
 # DEMONSTRAÇÃO: SÓ RODA COM "python reducao.py [arquivo.cnf]", NÃO RODA QUANDO OUTRO ARQUIVO FAZ "import reducao"
