@@ -116,7 +116,22 @@ def verificar(instancia, solucao, debug=False):             # RECEBE (nv, aresta
 
     print("  Resultado: CONJUNTO INDEPENDENTE VÁLIDO!")     # MOSTRA O RESULTADO FINAL
     return True                                             # PASSOU NOS 3 PASSOS: É UM CONJUNTO INDEPENDENTE!                                                               
-        
+########################################################################################################################################
+########################################################################################################################################
+# IDA: DADO UMA INSTÂNCIA DE 3-SAT E UMA ATRIBUIÇÃO, DEVOLVE OS VÉRTICES ESCOLHIDOS PELA REDUÇÃO
+def ida(n, clausulas, instancia, atribuicao, debug=False):  # RECEBE (n, clausulas), (nv, arestas, k), UMA LISTA DE VALORES PARA CADA VARIÁVEL; debug=True MOSTRA OS PASSOS
+    print = _logger(debug)                                  # SEM debug, OS print ABAIXO NÃO MOSTRAM NADA
+    escolhidos = []
+    for i, clausula in enumerate(clausulas):
+        for j, literal in enumerate(clausula):
+            var = abs(literal)
+            valor = atribuicao[var]
+            if (literal > 0 and valor == 1) or (literal < 0 and valor == 0):
+                # Literal é verdadeiro, escolhe o vértice correspondente
+                v = i * 3 + j
+                escolhidos.append(v)
+                break   
+    return escolhidos
 ########################################################################################################################################
 ########################################################################################################################################
 # DEMONSTRAÇÃO: SÓ RODA COM "python reducao.py [arquivo.cnf]", NÃO RODA QUANDO OUTRO ARQUIVO FAZ "import reducao"

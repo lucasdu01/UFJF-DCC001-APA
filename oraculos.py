@@ -66,6 +66,11 @@ class _BuscaIS:
         self.nos_explorados = 0
 
     @staticmethod
+    def _popcount(conjunto: int) -> int:
+        """Nº de bits 1. (int.bit_count() só existe a partir do Python 3.10.)"""
+        return bin(conjunto).count("1")
+
+    @staticmethod
     def _bits(conjunto: int):
         while conjunto:
             menor = conjunto & -conjunto
@@ -96,7 +101,7 @@ class _BuscaIS:
         while mudou:
             mudou = False
             for v in self._bits(candidatos):
-                if (self.vizinhos[v] & candidatos).bit_count() <= 1:
+                if self._popcount(self.vizinhos[v] & candidatos) <= 1:
                     escolhidos.append(v)
                     candidatos &= ~((1 << v) | self.vizinhos[v])
                     mudou = True
@@ -110,7 +115,7 @@ class _BuscaIS:
             return None  # poda: nem no melhor caso chega a k
 
         # Ramifica no vértice de maior grau entre os candidatos.
-        v = max(self._bits(candidatos), key=lambda x: (self.vizinhos[x] & candidatos).bit_count())
+        v = max(self._bits(candidatos), key=lambda x: self._popcount(self.vizinhos[x] & candidatos))
         incluindo = self.buscar(candidatos & ~((1 << v) | self.vizinhos[v]), escolhidos + [v])
         if incluindo is not None:
             return incluindo
