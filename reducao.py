@@ -58,7 +58,7 @@ def reduzir(instancia, debug=False):                        # RECEBE A INSTÂNCI
         arestas.append((inicio, inicio + 2))                # LIGA O 1º COM O 3º
         arestas.append((inicio + 1, inicio + 2))            # LIGA O 2º COM O 3º
 
-    # CONFERÊNCIA DA ETAPA 2 (TEMPORÁRIA, SAI DEPOIS)
+    # CONFERÊNCIA DA ETAPA 2
     print("\nArestas dos triângulos:")                        # TÍTULO DA CONFERÊNCIA
     for j in range(len(clausulas)):                         # PERCORRE OS TRIÂNGULOS
         triangulo = arestas[3 * j : 3 * j + 3]              # AS 3 ARESTAS DO TRIÂNGULO j (FICAM SEGUIDAS NA LISTA)
@@ -118,26 +118,25 @@ def verificar(instancia, solucao, debug=False):             # RECEBE (nv, aresta
     return True                                             # PASSOU NOS 3 PASSOS: É UM CONJUNTO INDEPENDENTE!                                                               
 ########################################################################################################################################
 ########################################################################################################################################
-# IDA: DADO UMA INSTÂNCIA DE 3-SAT E UMA ATRIBUIÇÃO, DEVOLVE OS VÉRTICES ESCOLHIDOS PELA REDUÇÃO
-def ida(n, clausulas, instancia, atribuicao, debug=False):  # RECEBE (n, clausulas), (nv, arestas, k), UMA LISTA DE VALORES PARA CADA VARIÁVEL; debug=True MOSTRA OS PASSOS
-    print = _logger(debug)                                  # SEM debug, OS print ABAIXO NÃO MOSTRAM NADA
+# IDA: DADA UMA ATRIBUIÇÃO QUE SATISFAZ A FÓRMULA, DEVOLVE UM CONJUNTO INDEPENDENTE (1 VÉRTICE VERDADEIRO POR CLÁUSULA)
+def ida(n, clausulas, instancia, atribuicao):               # RECEBE (n, clausulas), (nv, arestas, k) E UM DICIONÁRIO {VARIÁVEL: True/False}
     escolhidos = []                                         # LISTA DE VÉRTICES ESCOLHIDOS PELA REDUÇÃO
     for i, clausula in enumerate(clausulas):                # PERCORRE CADA CLÁUSULA JUNTO COM SEU ÍNDICE (0, 1, 2, ...)
         for j, literal in enumerate(clausula):              # PERCORRE CADA LITERAL JUNTO COM SEU ÍNDICE (0, 1, 2)
             var = abs(literal)                              # PEGA O NÚMERO DA VARIÁVEL (1, 2, 3, ...) DO LITERAL
             valor = atribuicao[var]                         # PEGA O VALOR ATRIBUÍDO A ESSA VARIÁVEL (True OU False)
-            if (literal > 0 and valor == 1) or (literal < 0 and valor == 0): # O LITERAL É SATISFEITO PELA ATRIBUIÇÃO?
+            if (literal > 0 and valor) or (literal < 0 and not valor): # O LITERAL É SATISFEITO PELA ATRIBUIÇÃO?
                 v = i * 3 + j                               # CALCULA O VÉRTICE CORRESPONDENTE AO LITERAL (0, 1, 2, 3, ...)
                 escolhidos.append(v)                        # ADICIONA O VÉRTICE À LISTA DE ESCOLHIDOS
                 break                                       # PULA PARA A PRÓXIMA CLÁUSULA (NÃO PRECISA VER OS OUTROS LITERAIS)
     return escolhidos                                       # DEVOLVE A LISTA DE VÉRTICES ESCOLHIDOS PELA REDUÇÃO
 ########################################################################################################################################
 ########################################################################################################################################
-def volta(n, clausulas, instancia, solucao, debug=False):   # RECEBE (n, clausulas), (nv, arestas, k), UMA LISTA DE VÉRTICES; debug=True MOSTRA OS PASSOS
-    print = _logger(debug)                                  # SEM debug, OS print ABAIXO NÃO MOSTRAM NADA
+# VOLTA: DADO UM CONJUNTO INDEPENDENTE COM k VÉRTICES, DEVOLVE UMA ATRIBUIÇÃO QUE SATISFAZ A FÓRMULA
+def volta(n, clausulas, instancia, solucao):                # RECEBE (n, clausulas), (nv, arestas, k) E A LISTA DE VÉRTICES DO CONJUNTO INDEPENDENTE
     atribuicao = {}                                         # DICIONÁRIO QUE GUARDA O VALOR DE CADA VARIÁVEL (1, 2, 3, ...) COMO TRUE OU FALSE
     for v in range(1, n+1):                                 # PERCORRE CADA VARIÁVEL (1, 2, 3, ..., n)
-        atribuicao[v] = False                               # INICIALIZA TODOS VARIAVEIS COMO FALSO
+        atribuicao[v] = False                               # INICIALIZA TODAS AS VARIÁVEIS COMO FALSO
     for v in solucao:                                       # PERCORRE CADA VÉRTICE ESCOLHIDO
         clausula = v // 3                                   # CALCULA A CLÁUSULA CORRESPONDENTE AO VÉRTICE (0, 1, 2, ...)
         posicao = v % 3                                     # CALCULA O ÍNDICE DO LITERAL NA CLÁUSULA (0, 1, 2)
